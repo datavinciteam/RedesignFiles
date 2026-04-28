@@ -1,0 +1,2288 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>DataVinci — White-Label Analytics for Agencies</title>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+
+:root {
+  --blue: #2563eb;
+  --blue-dark: #1d51d4;
+  --blue-light: #dbeafe;
+  --pink: #e91e8c;
+  --lime: #ccff00;
+  --black: #0a0a0a;
+  --gray: #3d3d3d;
+  --gray-mid: #888;
+  --gray-light: #e8e8e8;
+  --bg: #ffffff;
+  --gold: #f5a623;
+}
+
+body {
+  font-family: 'Inter', sans-serif;
+  color: var(--black);
+  background: var(--bg);
+  overflow-x: hidden;
+}
+
+a { text-decoration: none; color: inherit; }
+
+/* ─── ANNOUNCEMENT BAR ─── */
+.ann-bar {
+  background: var(--lime);
+  color: #1a2e05;
+  text-align: center;
+  padding: 10px 16px;
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  overflow: hidden;
+}
+.ann-track {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0;
+  white-space: nowrap;
+}
+.ann-track span { flex-shrink: 0; }
+.ann-sep { margin: 0 12px; opacity: 0.4; }
+@media (max-width: 640px) {
+  .ann-track { animation: marquee 20s linear infinite; width: max-content; }
+  @keyframes marquee { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+}
+
+/* ─── NAV ─── */
+nav {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 18px 40px;
+  position: sticky;
+  top: 0;
+  background: rgba(255,255,255,0.92);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border-bottom: 1px solid rgba(37,99,235,0.08);
+  z-index: 100;
+}
+.nav-logo {
+  font-family: 'Sora', sans-serif;
+  font-size: 18px;
+  font-weight: 800;
+  color: var(--black);
+  letter-spacing: -0.03em;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.nav-logo .logo-dot {
+  width: 8px; height: 8px;
+  background: var(--pink);
+  border-radius: 50%;
+  display: inline-block;
+}
+.nav-right { display: flex; align-items: center; gap: 12px; }
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 10px 22px;
+  border-radius: 100px;
+  font-family: 'Sora', sans-serif;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  letter-spacing: -0.01em;
+  transition: transform 0.15s, box-shadow 0.15s, background 0.15s, border-color 0.15s;
+  text-decoration: none;
+  white-space: nowrap;
+  border: 1.5px solid transparent;
+}
+.btn-outline { background: #fff; color: var(--black); border-color: var(--gray-light); }
+.btn-outline:hover { border-color: var(--black); transform: translateY(-1px); box-shadow: 0 4px 12px rgba(0,0,0,0.08); }
+@keyframes ctaPulse {
+  0%   { box-shadow: 0 0 0 0 rgba(37,99,235,0.5), 0 6px 20px rgba(37,99,235,0.35); }
+  60%  { box-shadow: 0 0 0 12px rgba(37,99,235,0),  0 6px 20px rgba(37,99,235,0.35); }
+  100% { box-shadow: 0 0 0 0 rgba(37,99,235,0),     0 6px 20px rgba(37,99,235,0.35); }
+}
+@keyframes ctaPulseLime {
+  0%   { box-shadow: 0 0 0 0 rgba(204,255,0,0.5), 0 8px 40px rgba(204,255,0,0.2); }
+  60%  { box-shadow: 0 0 0 14px rgba(204,255,0,0),  0 8px 40px rgba(204,255,0,0.2); }
+  100% { box-shadow: 0 0 0 0 rgba(204,255,0,0),     0 8px 40px rgba(204,255,0,0.2); }
+}
+
+.btn-primary {
+  background: var(--blue);
+  color: #fff;
+  border-color: var(--blue);
+  animation: ctaPulse 2.4s ease-out infinite;
+}
+.btn-primary:hover {
+  background: var(--blue-dark);
+  transform: translateY(-1px);
+  animation: none;
+}
+.cta-banner-btn {
+  animation: ctaPulseLime 2.4s ease-out infinite;
+}
+.cta-banner-btn:hover {
+  animation: none;
+}
+.btn:active { transform: translateY(0); }
+@media (max-width: 640px) {
+  nav { padding: 14px 20px; }
+  .nav-see { display: none; }
+}
+
+/* ─── HERO ─── */
+.hero-wrap {
+  background-color: #ffffff;
+  background-image:
+    radial-gradient(ellipse 70% 55% at 50% -5%, rgba(37,99,235,0.14) 0%, transparent 65%),
+    radial-gradient(ellipse 40% 35% at 85% 15%, rgba(233,30,140,0.10) 0%, transparent 55%),
+    linear-gradient(180deg, #f4f8ff 0%, #fafcff 50%, #ffffff 100%);
+  position: relative;
+  overflow: hidden;
+}
+.hero-wrap::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(rgba(37,99,235,0.10) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(37,99,235,0.10) 1px, transparent 1px);
+  background-size: 48px 48px;
+  mask-image: linear-gradient(180deg, rgba(0,0,0,0.8) 0%, rgba(0,0,0,0.3) 60%, transparent 90%);
+  -webkit-mask-image: linear-gradient(180deg, rgba(0,0,0,0.8) 0%, rgba(0,0,0,0.3) 60%, transparent 90%);
+  pointer-events: none;
+}
+.hero {
+  position: relative;
+  z-index: 1;
+  max-width: 820px;
+  margin: 0 auto;
+  padding: 32px 24px 64px;
+  text-align: center;
+}
+.hero-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: rgba(37,99,235,0.08);
+  border: 1px solid rgba(37,99,235,0.2);
+  border-radius: 100px;
+  padding: 6px 14px;
+  font-family: 'Sora', sans-serif;
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--blue);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  margin-bottom: 24px;
+  animation: fadeUp 0.5s ease both;
+}
+.hero-badge .dot { width: 6px; height: 6px; background: var(--blue); border-radius: 50%; animation: pulse-dot 2s ease-in-out infinite; }
+@keyframes pulse-dot { 0%, 100% { opacity: 1; transform: scale(1); } 50% { opacity: 0.4; transform: scale(0.7); } }
+
+.hero-headline {
+  font-family: 'Sora', sans-serif;
+  font-size: clamp(32px, 5vw, 58px);
+  font-weight: 800;
+  line-height: 1.1;
+  letter-spacing: -0.035em;
+  color: var(--black);
+  margin-bottom: 20px;
+  animation: fadeUp 0.5s ease 0.1s both;
+}
+.hero-headline em {
+  font-style: italic;
+  color: var(--blue);
+}
+.hero-headline .hl-pink {
+  color: var(--pink);
+  text-decoration: underline;
+  text-decoration-thickness: 3px;
+  text-underline-offset: 6px;
+}
+.hero-sub {
+  font-size: 17px;
+  color: var(--gray);
+  line-height: 1.65;
+  max-width: 560px;
+  margin: 0 auto 32px;
+  animation: fadeUp 0.5s ease 0.2s both;
+}
+.hero-sub strong { color: var(--black); }
+.hero-ctas {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-bottom: 36px;
+  animation: fadeUp 0.5s ease 0.3s both;
+}
+.hero-ctas .btn { padding: 13px 28px; font-size: 15px; }
+.hero-proof {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  animation: fadeUp 0.5s ease 0.4s both;
+}
+.upwork-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: #fff;
+  border: 1.5px solid #e0e0e0;
+  border-radius: 100px;
+  padding: 8px 16px;
+  font-size: 13px;
+  color: #555;
+  font-weight: 500;
+  box-shadow: 0 2px 10px rgba(0,0,0,0.06);
+}
+.upwork-stars { color: var(--gold); letter-spacing: 1px; font-size: 12px; }
+.upwork-score { font-family: 'Sora', sans-serif; font-weight: 700; color: var(--black); font-size: 14px; }
+
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(14px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* Rotating word */
+.rotating-word-wrap {
+  display: inline-block;
+  position: relative;
+}
+.rotating-word {
+  display: inline-block;
+  color: var(--blue);
+  position: relative;
+  transition: opacity 0.25s ease, transform 0.25s ease;
+}
+.rotating-word.exit {
+  opacity: 0;
+  transform: translateY(-12px);
+}
+.rotating-word.enter {
+  opacity: 0;
+  transform: translateY(12px);
+}
+.rotating-word.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* ─── METRICS STRIP ─── */
+.metrics-wrap {
+  background: var(--bg);
+  border-top: 1px solid var(--gray-light);
+  border-bottom: 1px solid var(--gray-light);
+  position: relative;
+  z-index: 1;
+  overflow: hidden;
+}
+.metrics-inner {
+  max-width: 1200px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: 1fr 1px 0.65fr 1px 340px;
+  align-items: stretch;
+  min-height: 300px;
+}
+/* Left col */
+.metrics-left {
+  padding: 44px 40px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 20px;
+}
+.metrics-divider { background: var(--gray-light); width: 1px; align-self: stretch; }
+.metrics-eyebrow {
+  font-family: 'Sora', sans-serif;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--blue);
+  margin-bottom: 14px;
+  display: flex;
+  align-items: center;
+  gap: 7px;
+}
+.metrics-eyebrow::before {
+  content: '';
+  display: inline-block;
+  width: 20px;
+  height: 2px;
+  background: var(--blue);
+  border-radius: 2px;
+}
+.metrics-heading {
+  font-family: 'Sora', sans-serif;
+  font-size: clamp(28px, 2.6vw, 40px);
+  font-weight: 800;
+  line-height: 1.08;
+  letter-spacing: -0.035em;
+  color: var(--black);
+  margin-bottom: 8px;
+  padding-bottom: 16px;
+  position: relative;
+}
+.metrics-heading::after {
+  content: '';
+  position: absolute;
+  bottom: 0; left: 0;
+  width: 48px;
+  height: 3px;
+  background: var(--pink);
+  border-radius: 2px;
+}
+.metrics-body {
+  font-size: 15px;
+  color: #555;
+  line-height: 1.75;
+  max-width: 320px;
+  margin-bottom: 0;
+}
+.metrics-points { display: flex; flex-direction: column; gap: 20px; }
+.metrics-point-label {
+  font-family: 'Sora', sans-serif;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--blue);
+  margin-bottom: 8px;
+  padding-bottom: 8px;
+  border-bottom: 1.5px solid var(--blue-light);
+}
+.metrics-point-body {
+  font-size: 15px;
+  color: #666;
+  line-height: 1.7;
+}
+
+/* Middle col */
+.metrics-mid {
+  padding: 44px 40px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+.metrics-mid-eyebrow {
+  font-family: 'Sora', sans-serif;
+  font-size: 10px; font-weight: 700;
+  letter-spacing: 0.14em; text-transform: uppercase;
+  color: var(--gray-mid); margin-bottom: 24px;
+  display: flex; align-items: center; gap: 7px;
+}
+.metrics-mid-label {
+  font-family: 'Sora', sans-serif;
+  font-size: 11px; font-weight: 700;
+  letter-spacing: 0.12em; text-transform: uppercase;
+  color: var(--gray-mid); margin-bottom: 8px;
+}
+.metrics-big-num {
+  font-family: 'Sora', sans-serif;
+  font-size: clamp(72px, 8vw, 104px);
+  font-weight: 800;
+  color: var(--black);
+  letter-spacing: -0.05em;
+  line-height: 1;
+  margin-bottom: 14px;
+}
+.metrics-stars { display: flex; gap: 6px; margin-bottom: 20px; }
+.metrics-star {
+  width: 20px; height: 20px;
+  border: 1.5px solid var(--black);
+  border-radius: 3px;
+  display: flex; align-items: center; justify-content: center;
+}
+.metrics-star svg { width: 10px; height: 10px; }
+.metrics-star.filled { background: var(--black); }
+.metrics-verified {
+  font-family: 'Sora', sans-serif;
+  font-size: 10px; font-weight: 700;
+  letter-spacing: 0.12em; text-transform: uppercase;
+  color: var(--gray-mid);
+}
+
+/* Clutch branding */
+.mr-clutch-logo { height: 32px; width: auto; object-fit: contain; }
+
+.clutch-reviewed-badge {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-bottom: 20px;
+}
+.clutch-reviewed-top {
+  font-family: 'Sora', sans-serif;
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #1b2641;
+}
+.clutch-reviewed-stars { display: flex; gap: 4px; }
+.clutch-star {
+  font-size: 32px;
+  color: #ff4c39;
+  line-height: 1;
+}
+.clutch-reviewed-row {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+.clutch-rating-text {
+  font-family: 'Sora', sans-serif;
+  font-size: 18px;
+  font-weight: 700;
+  color: #1b2641;
+  letter-spacing: -0.01em;
+}
+
+/* Right col - black panel */
+.metrics-right {
+  background: var(--black);
+  padding: 44px 40px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  position: relative;
+  overflow: hidden;
+}
+.metrics-right::before {
+  content: '';
+  position: absolute;
+  top: -60px; left: -60px;
+  width: 200px; height: 200px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(37,99,235,0.2) 0%, transparent 70%);
+  pointer-events: none;
+}
+.mr-eyebrow { font-family: 'Sora', sans-serif; font-size: 10px; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: rgba(255,255,255,0.35); margin-bottom: 4px; display: flex; align-items: center; gap: 6px; }
+.mr-sub-eyebrow { font-family: 'Sora', sans-serif; font-size: 10px; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: rgba(255,255,255,0.55); margin-bottom: 20px; }
+.mr-badge {
+  font-family: 'Sora', sans-serif;
+  font-size: clamp(36px, 4vw, 54px);
+  font-weight: 800;
+  line-height: 0.95;
+  letter-spacing: -0.03em;
+  color: #fff;
+  font-style: italic;
+  margin-bottom: 20px;
+}
+.mr-distinction { font-size: 13px; color: rgba(255,255,255,0.85); line-height: 1.6; max-width: 220px; margin-bottom: 28px; }
+.mr-cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  background: rgba(111, 218, 68, 0.12);
+  border: 1.5px solid rgba(111, 218, 68, 0.35);
+  border-radius: 8px;
+  padding: 12px 18px;
+  font-family: 'Sora', sans-serif;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #6fda44;
+  width: fit-content;
+}
+
+.mr-upwork-logo {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 24px;
+}
+.mr-upwork-badge-icon { width: 44px; height: 44px; flex-shrink: 0; object-fit: contain; }
+.mr-upwork-wordmark {
+  font-family: 'Sora', sans-serif;
+  font-size: 20px;
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  line-height: 1;
+  margin-bottom: 4px;
+}
+.mr-up { color: #6fda44; }
+.mr-work { color: #fff; }
+.mr-tr-label {
+  font-family: 'Sora', sans-serif;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  color: rgba(255,255,255,0.6);
+  text-transform: uppercase;
+}
+
+@media (max-width: 900px) {
+  .metrics-inner { grid-template-columns: 1fr; min-height: auto; }
+  .metrics-divider { display: none; }
+  .metrics-left, .metrics-mid { padding: 40px 24px; border-bottom: 1px solid var(--gray-light); }
+  .metrics-right { padding: 40px 24px; }
+  .metrics-big-num { font-size: 72px; }
+}
+
+/* ─── SERVICES SECTION ─── */
+.services-section {
+  background: #fff;
+  border-top: 1px solid var(--gray-light);
+  border-bottom: 1px solid var(--gray-light);
+  padding: 80px 24px;
+}
+.services-inner { max-width: 960px; margin: 0 auto; }
+.services-header { margin-bottom: 56px; }
+.section-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  background: rgba(37,99,235,0.08);
+  border: 1px solid rgba(37,99,235,0.18);
+  border-radius: 100px;
+  padding: 5px 13px;
+  font-family: 'Sora', sans-serif;
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--blue);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  margin-bottom: 20px;
+}
+.section-eyebrow svg { flex-shrink: 0; }
+.section-heading {
+  font-family: 'Sora', sans-serif;
+  font-size: clamp(22px, 2.8vw, 36px);
+  font-weight: 800;
+  line-height: 1.2;
+  letter-spacing: -0.03em;
+  color: var(--black);
+  margin-bottom: 12px;
+}
+.section-sub { font-size: 16px; color: var(--gray); line-height: 1.6; margin-bottom: 40px; max-width: 560px; }
+
+/* Category rows */
+.services-category {
+  display: grid;
+  grid-template-columns: 180px 1fr;
+  gap: 0 48px;
+  padding: 40px 0;
+  border-top: 1px solid var(--gray-light);
+}
+.services-category:last-child { border-bottom: 1px solid var(--gray-light); }
+
+.svc-cat-label {
+  font-family: 'Sora', sans-serif;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--black);
+  padding-top: 4px;
+  line-height: 1.7;
+  position: sticky;
+  top: 80px;
+  height: fit-content;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.svc-cat-icon {
+  width: 40px; height: 40px;
+  border-radius: 10px;
+  background: var(--blue-light);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 4px;
+}
+.svc-cat-icon svg { width: 20px; height: 20px; stroke: var(--blue); }
+.svc-cat-label span {
+  color: var(--gray-mid);
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.04em;
+  text-transform: none;
+  margin-top: 2px;
+  line-height: 1.5;
+}
+
+.svc-cards-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 10px;
+}
+.svc-card {
+  border: 1px solid var(--gray-light);
+  border-radius: 12px;
+  padding: 22px 24px;
+  cursor: default;
+  position: relative;
+  overflow: hidden;
+  background: #fff;
+  opacity: 0;
+  transform: translateY(20px);
+  transition: opacity 0.4s ease, transform 0.4s ease, border-color 0.2s, box-shadow 0.2s, background 0.2s;
+}
+.svc-card::after {
+  content: '';
+  position: absolute;
+  bottom: 0; left: 0;
+  width: 100%; height: 3px;
+  background: linear-gradient(90deg, var(--blue), var(--pink));
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.25s ease;
+}
+.svc-card:hover {
+  border-color: rgba(37,99,235,0.3);
+  box-shadow: 0 8px 28px rgba(37,99,235,0.10);
+  background: #fafbff;
+  transform: translateY(-3px) !important;
+}
+.svc-card:hover::after { transform: scaleX(1); }
+.svc-card.card-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.svc-card-num {
+  font-family: 'Sora', sans-serif;
+  font-size: 10px;
+  font-weight: 700;
+  color: var(--blue);
+  opacity: 0.45;
+  letter-spacing: 0.08em;
+  margin-bottom: 12px;
+}
+.svc-card-name {
+  font-family: 'Sora', sans-serif;
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--black);
+  line-height: 1.3;
+}
+
+/* Scroll reveal — handled by JS .sr system */
+.reveal { opacity: 1; transform: none; }
+.reveal.visible { opacity: 1; transform: none; }
+
+@media (max-width: 700px) {
+  .services-category { grid-template-columns: 1fr; gap: 20px; }
+  .svc-cat-label { position: static; }
+  .svc-cards-grid { grid-template-columns: 1fr 1fr; }
+}
+@media (max-width: 420px) {
+  .svc-cards-grid { grid-template-columns: 1fr; }
+}
+
+/* ─── BOLD DARK SECTION ─── */
+.bold-section {
+  background: #0a0a0a;
+  padding: 100px 24px 80px;
+  position: relative;
+  overflow: hidden;
+}
+.bold-section::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(rgba(255,255,255,0.03) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255,255,255,0.03) 1px, transparent 1px);
+  background-size: 60px 60px;
+  pointer-events: none;
+}
+.bold-inner { max-width: 1000px; margin: 0 auto; position: relative; z-index: 1; }
+.bold-headline {
+  font-family: 'Sora', sans-serif;
+  font-size: clamp(48px, 8vw, 110px);
+  font-weight: 800;
+  line-height: 0.95;
+  letter-spacing: -0.04em;
+  color: #fff;
+  margin-bottom: 32px;
+}
+.bold-headline .as-word {
+  color: transparent;
+  -webkit-text-stroke: 2px rgba(255,255,255,0.25);
+}
+.bold-headline .hl-blue { color: var(--blue); }
+.bold-sub {
+  font-family: 'Sora', sans-serif;
+  font-size: clamp(16px, 1.8vw, 22px);
+  font-weight: 600;
+  color: rgba(255,255,255,0.55);
+  max-width: 580px;
+  line-height: 1.55;
+  margin-bottom: 16px;
+}
+.bold-detail { font-size: 15px; color: rgba(255,255,255,0.35); max-width: 540px; line-height: 1.6; }
+
+/* ─── MODEL CARDS ─── */
+.models-section {
+  background: #0a0a0a;
+  padding: 0 24px 80px;
+}
+.models-header { padding-top: 0px; margin-bottom: 48px;margin-top: -50px; }
+.models-inner { max-width: 960px; margin: 0 auto; }
+.models-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+}
+.model-card {
+  border: 1px solid rgba(255,255,255,0.12);
+  border-radius: 16px;
+  padding: 32px 28px;
+  color: #fff;
+  background: rgba(255,255,255,0.04);
+  transition: border-color 0.2s, background 0.2s;
+  position: relative;
+  overflow: hidden;
+}
+.model-card:hover { border-color: var(--blue); background: rgba(37,99,235,0.06); }
+.model-card-eyebrow {
+  font-family: 'Sora', sans-serif;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--lime);
+  margin-bottom: 20px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.model-card-eyebrow::before {
+  content: '';
+  display: inline-block;
+  width: 6px; height: 6px;
+  border-radius: 50%;
+  background: var(--lime);
+  box-shadow: 0 0 6px rgba(204,255,0,0.6);
+  animation: pulse-dot 2s ease-in-out infinite;
+}
+.model-card-icon {
+  width: 44px; height: 44px;
+  border-radius: 12px;
+  background: rgba(37,99,235,0.15);
+  border: 1px solid rgba(37,99,235,0.25);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 24px;
+  flex-shrink: 0;
+}
+.model-card-icon svg { width: 22px; height: 22px; stroke: #93b4ff; }
+.model-title {
+  font-family: 'Sora', sans-serif;
+  font-size: 20px;
+  font-weight: 800;
+  color: #fff;
+  letter-spacing: -0.02em;
+  line-height: 1.2;
+  margin-bottom: 16px;
+}
+.model-divider { height: 1px; background: rgba(255,255,255,0.1); margin-bottom: 20px; }
+.model-body { font-size: 14px; color: rgba(255,255,255,0.6); line-height: 1.7; margin-bottom: 20px; }
+.model-check-list { list-style: none; display: flex; flex-direction: column; gap: 10px;  margin-top: 30px; padding: initial !important;}
+.model-check-list li {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  font-size: 13px;
+  color: rgba(255,255,255,0.75);
+  line-height: 1.5;
+
+}
+
+
+.check-circle {
+  width: 18px; height: 18px;
+  border-radius: 50%;
+  background: var(--blue);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  margin-top: 1px;
+}
+.check-circle svg { width: 10px; height: 10px; color: #fff; }
+
+@media (max-width: 700px) {
+  .models-grid { grid-template-columns: 1fr; }
+}
+
+/* ─── PROTECTION SECTION ─── */
+.protect-section {
+  padding: 96px 24px;
+  background: var(--bg);
+  background-image:
+    radial-gradient(ellipse 60% 40% at 50% 100%, rgba(37,99,235,0.07) 0%, transparent 70%);
+}
+.protect-inner {
+  max-width: 960px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 60px;
+  align-items: center;
+}
+.protect-left { }
+.protect-card {
+  background: #fff;
+  border: 1px solid var(--gray-light);
+  border-radius: 20px;
+  padding: 32px;
+  box-shadow: 0 8px 32px rgba(0,0,0,0.06);
+  position: relative;
+  overflow: hidden;
+}
+.protect-card::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 3px;
+  background: linear-gradient(90deg, var(--blue) 0%, var(--pink) 100%);
+  border-radius: 20px 20px 0 0;
+}
+.protect-card-label {
+  font-family: 'Sora', sans-serif;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.10em;
+  text-transform: uppercase;
+  color: var(--gray-mid);
+  margin-bottom: 16px;
+}
+.protect-card-heading {
+  font-family: 'Sora', sans-serif;
+  font-size: 18px;
+  font-weight: 800;
+  color: var(--black);
+  line-height: 1.3;
+  margin-bottom: 30px;
+}
+.protect-card-list { list-style: none; display: flex; flex-direction: column; gap: 12px; }
+.protect-card-list li {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  font-size: 14px;
+  color: var(--gray);
+  line-height: 1.55;
+  padding-bottom: 12px;
+  border-bottom: 1px solid #f3f3f3;
+}
+.protect-card-list li:last-child { border-bottom: none; padding-bottom: 0; }
+.protect-icon { color: var(--blue); flex-shrink: 0; margin-top: 1px; display: flex; align-items: center; }
+
+.protect-right { }
+.protect-heading {
+  font-family: 'Sora', sans-serif;
+  font-size: clamp(26px, 3vw, 40px);
+  font-weight: 800;
+  line-height: 1.15;
+  letter-spacing: -0.03em;
+  color: var(--black);
+  margin-bottom: 20px;
+}
+.protect-heading .hl-blue { color: var(--blue); }
+.protect-body { font-size: 16px; color: var(--gray); line-height: 1.65; margin-bottom: 16px; }
+.protect-points { list-style: none; display: flex; flex-direction: column; gap: 16px; margin-bottom: 32px; }
+.protect-points li {
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+  font-size: 15px;
+  color: var(--gray);
+  line-height: 1.55;
+}
+.protect-points li strong { color: var(--black); font-weight: 600; display: block; margin-bottom: 2px; }
+.protect-num {
+  width: 28px; height: 28px;
+  border-radius: 50%;
+  background: var(--blue-light);
+  color: var(--blue);
+  font-family: 'Sora', sans-serif;
+  font-size: 13px;
+  font-weight: 800;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+@media (max-width: 760px) {
+  .protect-inner { grid-template-columns: 1fr; gap: 40px; }
+}
+
+/* ─── CTA BANNER ─── */
+.cta-banner {
+  background: #060608;
+  padding: 140px 24px 100px;
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+}
+.cta-glow {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(80px);
+  pointer-events: none;
+}
+.cta-glow-blue {
+  width: 500px; height: 500px;
+  background: rgba(37,99,235,0.22);
+  top: -100px; left: -100px;
+}
+.cta-glow-pink {
+  width: 400px; height: 400px;
+  background: rgba(233,30,140,0.16);
+  bottom: -80px; right: -80px;
+}
+.cta-banner-inner { position: relative; z-index: 1; max-width: 1000px; margin: 0 auto; }
+.cta-banner-eyebrow {
+  font-family: 'Sora', sans-serif;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.20em;
+  text-transform: uppercase;
+  color: rgba(255,255,255,0.35);
+  margin-bottom: 40px;
+}
+.cta-banner-heading {
+  font-family: 'Sora', sans-serif;
+  font-size: clamp(52px, 9vw, 112px);
+  font-weight: 800;
+  color: #fff;
+  line-height: 0.96;
+  letter-spacing: -0.04em;
+  font-style: italic;
+  text-transform: uppercase;
+  margin-bottom: 52px;
+}
+.cta-hl-blue { color: var(--blue); }
+.cta-hl-outline {
+  color: transparent;
+  -webkit-text-stroke: 2px rgba(255,255,255,0.35);
+}
+.cta-banner-sub {
+  font-size: 17px;
+  color: rgba(255,255,255,0.5);
+  line-height: 1.75;
+  max-width: 600px;
+  margin: 0 auto 56px;
+}
+.cta-banner-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  padding: 20px 52px;
+  background: var(--lime);
+  color: #1a2e05;
+  font-family: 'Sora', sans-serif;
+  font-size: 13px;
+  font-weight: 800;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  text-decoration: none;
+  border-radius: 100px;
+  transition: transform 0.2s, box-shadow 0.2s, background 0.2s;
+  margin-bottom: 80px;
+  box-shadow: 0 0 40px rgba(204,255,0,0.2);
+}
+.cta-banner-btn:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 8px 40px rgba(204,255,0,0.4);
+  background: #d4ff1a;
+}
+.cta-banner-pills {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 20px;
+  border-top: 1px solid rgba(255,255,255,0.06);
+  padding-top: 32px;
+  flex-wrap: wrap;
+}
+.cta-banner-pills span {
+  font-family: 'Sora', sans-serif;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: rgb(255, 255, 255);
+}
+.cta-pill-dot { color: rgb(255, 255, 255) !important; letter-spacing: 0 !important; }
+.btn-white { background: #fff; color: var(--blue); border-color: #fff; }
+.btn-white:hover { background: #f0f4ff; transform: translateY(-2px); box-shadow: 0 8px 24px rgba(0,0,0,0.15); }
+
+/* ─── TESTIMONIALS ─── */
+.testimonials-section {
+  padding: 96px 24px;
+  background: #f4f7ff;
+  border-top: 1px solid rgba(37,99,235,0.10);
+  border-bottom: 1px solid rgba(37,99,235,0.10);
+}
+.testimonials-inner { max-width: 1060px; margin: 0 auto; }
+.testimonials-header { margin-bottom: 56px; }
+
+.testimonials-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+}
+
+/* Main featured card - spans full width */
+.t-card {
+  background: #fff;
+  border-radius: 16px;
+  border: 1px solid rgba(37,99,235,0.12);
+  padding: 36px 40px;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  box-shadow: 0 4px 24px rgba(37,99,235,0.06);
+  position: relative;
+  overflow: hidden;
+  transition: box-shadow 0.2s, transform 0.2s;
+}
+.t-card:hover { box-shadow: 0 12px 40px rgba(37,99,235,0.12); transform: translateY(-2px); }
+.t-card.t-card-featured {
+  grid-column: span 2;
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 40px;
+  align-items: center;
+  background: var(--black);
+  border-color: transparent;
+}
+.t-card.t-card-featured:hover { box-shadow: 0 12px 40px rgba(0,0,0,0.25); }
+.t-card-featured .t-quote-text {
+  font-family: 'Sora', sans-serif;
+  font-size: clamp(18px, 2vw, 24px);
+  font-weight: 700;
+  color: #fff;
+  line-height: 1.45;
+  letter-spacing: -0.02em;
+  position: relative;
+}
+.t-card-featured .t-quote-text::before {
+  content: '"';
+  font-family: Georgia, serif;
+  font-size: 80px;
+  color: var(--blue);
+  opacity: 0.4;
+  position: absolute;
+  top: -28px; left: -8px;
+  line-height: 1;
+  pointer-events: none;
+}
+.t-card-featured .t-footer { border-top-color: rgba(255,255,255,0.1); }
+.t-card-featured .t-agency { color: #fff; }
+.t-card-featured .t-role { color: rgba(255,255,255,0.45); }
+.t-featured-right {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 12px;
+  flex-shrink: 0;
+}
+.t-outcome-badge {
+  background: var(--lime);
+  color: #1a2e05;
+  font-family: 'Sora', sans-serif;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.10em;
+  text-transform: uppercase;
+  padding: 8px 16px;
+  border-radius: 100px;
+  white-space: nowrap;
+}
+.t-outcome-badge.pink {
+  background: var(--pink);
+  color: #fff;
+}
+.t-outcome-badge.blue {
+  background: var(--blue);
+  color: #fff;
+}
+.t-logo { height: 28px; width: auto; object-fit: contain; display: block; margin-bottom: 6px; }
+.t-logo-white { filter: brightness(0) invert(1); }
+.t-logo-dark { filter: brightness(0); }
+.t-stars-line { color: var(--gold); font-size: 16px; letter-spacing: 2px; }
+
+/* Regular cards */
+.t-quote-text {
+  font-size: 16px;
+  color: #1a1a1a;
+  line-height: 1.7;
+  font-style: italic;
+  flex: 1;
+  position: relative;
+  padding-top: 8px;
+}
+.t-quote-text::before {
+  content: '"';
+  font-family: Georgia, serif;
+  font-size: 52px;
+  color: var(--blue);
+  opacity: 0.2;
+  position: absolute;
+  top: -12px; left: -4px;
+  line-height: 1;
+  pointer-events: none;
+}
+.t-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding-top: 20px;
+  border-top: 1px solid #eef0f6;
+}
+.t-agency {
+  font-family: 'Sora', sans-serif;
+  font-size: 14px;
+  font-weight: 800;
+  color: var(--black);
+  letter-spacing: -0.01em;
+}
+.t-role {
+  font-size: 12px;
+  color: var(--gray-mid);
+  margin-top: 3px;
+  font-weight: 500;
+}
+
+@media (max-width: 700px) {
+  .testimonials-grid { grid-template-columns: 1fr; }
+  .t-card.t-card-featured { grid-column: span 1; grid-template-columns: 1fr; }
+  .t-featured-right { align-items: flex-start; }
+  .t-card { padding: 28px 24px; }
+}
+
+/* ─── PACKAGES ─── */
+.packages-section {
+  padding: 96px 24px;
+  background: var(--bg);
+}
+.packages-inner {
+  max-width: 960px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 48px;
+  align-items: start;
+}
+.packages-left { }
+.packages-left .section-sub { margin-bottom: 28px; }
+.packages-menu { display: flex; flex-direction: column; gap: 10px; }
+.pkg-menu-item {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 16px 18px;
+  border-radius: 12px;
+  border: 1px solid var(--gray-light);
+  cursor: pointer;
+  transition: border-color 0.15s, background 0.15s;
+  font-family: 'Sora', sans-serif;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--black);
+}
+.pkg-menu-item:hover { border-color: var(--blue); background: rgba(37,99,235,0.03); }
+.pkg-menu-item.active { border-color: var(--blue); background: rgba(37,99,235,0.06); color: var(--blue); }
+.pkg-menu-icon { width: 32px; height: 32px; border-radius: 8px; background: var(--blue-light); display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+.pkg-menu-icon svg { width: 16px; height: 16px; color: var(--blue); }
+.pkg-menu-item.active .pkg-menu-icon { background: var(--blue); }
+.pkg-menu-item.active .pkg-menu-icon svg { color: #fff; }
+
+.packages-right { }
+.pkg-card {
+  background: #fff;
+  border: 1.5px solid var(--gray-light);
+  border-radius: 20px;
+  overflow: hidden;
+  box-shadow: 0 8px 40px rgba(0,0,0,0.06);
+}
+.pkg-card-header {
+  background: var(--black);
+  padding: 28px 28px 24px;
+  color: #fff;
+  position: relative;
+  overflow: hidden;
+}
+.pkg-card-header::before {
+  content: '';
+  position: absolute;
+  top: -30px; right: -30px;
+  width: 100px; height: 100px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(37,99,235,0.3) 0%, transparent 70%);
+}
+.pkg-brand { font-family: 'Sora', sans-serif; font-size: 11px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: var(--lime); margin-bottom: 10px; }
+.pkg-title { font-family: 'Sora', sans-serif; font-size: 20px; font-weight: 800; line-height: 1.2; letter-spacing: -0.02em; margin-bottom: 6px; }
+.pkg-sub { font-size: 13px; color: rgba(255,255,255,0.55); line-height: 1.5; }
+.pkg-card-body { padding: 28px; }
+.pkg-deliverable-list { list-style: none; display: flex; flex-direction: column; gap: 12px; margin-bottom: 24px; }
+.pkg-deliverable-list li {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  font-size: 14px;
+  color: var(--gray);
+  line-height: 1.5;
+  padding-bottom: 12px;
+  border-bottom: 1px solid #f3f3f3;
+}
+.pkg-deliverable-list li:last-child { border-bottom: none; padding-bottom: 0; }
+.pkg-check { color: var(--blue); font-size: 14px; flex-shrink: 0; margin-top: 1px; }
+.pkg-cta { width: 100%; padding: 14px; font-size: 15px; border-radius: 12px;margin-top: 10px; }
+
+@media (max-width: 700px) {
+  .packages-inner { grid-template-columns: 1fr; }
+}
+
+/* ─── FAQ ─── */
+.faq-section {
+  padding: 96px 24px;
+  background: #f6f9ff;
+  border-top: 1px solid rgba(37,99,235,0.08);
+}
+.faq-inner { max-width: 720px; margin: 0 auto; }
+.faq-header { text-align: center; margin-bottom: 48px; }
+.faq-list { display: flex; flex-direction: column; gap: 0; }
+.faq-item {
+  border-bottom: 1px solid var(--gray-light);
+}
+.faq-item:first-child { border-top: 1px solid var(--gray-light); }
+.faq-q {
+  width: 100%;
+  background: none;
+  border: none;
+  padding: 22px 0;
+  text-align: left;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  cursor: pointer;
+  font-family: 'Sora', sans-serif;
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--black);
+  line-height: 1.4;
+  outline: none;
+  -webkit-tap-highlight-color: transparent;
+  user-select: none;
+  -webkit-appearance: none;
+}
+.faq-q:hover { color: var(--blue); }
+.faq-chevron {
+  width: 24px; height: 24px;
+  border-radius: 50%;
+  background: var(--gray-light);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  transition: background 0.15s, transform 0.2s;
+}
+.faq-chevron svg { width: 12px; height: 12px; transition: transform 0.2s; }
+.faq-item.open .faq-chevron { background: var(--blue); }
+.faq-item.open .faq-chevron svg { transform: rotate(180deg); color: #fff; }
+.faq-a {
+  font-size: 15px;
+  color: var(--gray);
+  line-height: 1.7;
+  padding-bottom: 22px;
+  display: none;
+}
+.faq-a :focus {
+    color: #0a0a0a !important;
+    background-color: #ffffff !important;
+}
+.faq-item.open .faq-a { display: block; }
+
+/* ─── FOOTER ─── */
+footer {
+  background: var(--black);
+  padding: 60px 24px 32px;
+  color: rgba(255,255,255,0.5);
+}
+.footer-inner { max-width: 960px; margin: 0 auto; }
+.footer-top {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 40px;
+  margin-bottom: 48px;
+}
+.footer-brand { }
+.footer-logo {
+  font-family: 'Sora', sans-serif;
+  font-size: 20px;
+  font-weight: 800;
+  color: #fff;
+  letter-spacing: -0.03em;
+  margin-bottom: 10px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.footer-tagline { font-size: 14px; color: rgba(255,255,255,0.4); line-height: 1.6; max-width: 260px; }
+.footer-links { display: flex; gap: 48px; }
+.footer-col { }
+.footer-col-label { font-family: 'Sora', sans-serif; font-size: 11px; font-weight: 700; letter-spacing: 0.10em; text-transform: uppercase; color: rgba(255,255,255,0.35); margin-bottom: 16px; }
+.footer-col a { display: block; font-size: 14px; color: rgba(255,255,255,0.55); margin-bottom: 10px; transition: color 0.15s; text-decoration: none; }
+.footer-col a:hover { color: #fff; }
+.footer-bottom {
+  border-top: 1px solid rgba(255,255,255,0.08);
+  padding-top: 24px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+.footer-bottom-left { font-size: 13px; }
+.footer-bottom-right { display: flex; align-items: center; gap: 6px; }
+.footer-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: rgba(204,255,0,0.12);
+  border: 1px solid rgba(204,255,0,0.25);
+  border-radius: 100px;
+  padding: 5px 12px;
+  font-family: 'Sora', sans-serif;
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--lime);
+  letter-spacing: 0.06em;
+}
+
+@media (max-width: 640px) {
+  .footer-top { flex-direction: column; gap: 32px; }
+  .footer-links { gap: 32px; flex-wrap: wrap; }
+  .footer-bottom { flex-direction: column; align-items: flex-start; }
+}
+
+@keyframes scroll {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+
+/* ═══════════════════════════════════════════
+   BACKGROUND + GLASS CARD SYSTEM
+═══════════════════════════════════════════ */
+
+body {
+  background-color: #eef2ff;
+  background-image:
+    radial-gradient(ellipse 70% 50% at 15% 0%,   rgba(37,99,235,0.20)  0%, transparent 60%),
+    radial-gradient(ellipse 50% 40% at 90% 5%,   rgba(233,30,140,0.13) 0%, transparent 55%),
+    radial-gradient(ellipse 55% 45% at 80% 95%,  rgba(37,99,235,0.15)  0%, transparent 60%),
+    radial-gradient(ellipse 40% 35% at 5%  90%,  rgba(204,255,0,0.10)  0%, transparent 55%),
+    linear-gradient(135deg, #e4ecff 0%, #f5f0ff 40%, #ffe8f5 70%, #e4f4ff 100%);
+  background-attachment: fixed;
+  padding: 0 16px 120px;
+}
+
+/* Dot grid */
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  background-image: radial-gradient(circle, rgba(37,99,235,0.15) 1.5px, transparent 1.5px);
+  background-size: 36px 36px;
+  pointer-events: none;
+  z-index: 0;
+  mask-image: radial-gradient(ellipse 90% 90% at 50% 50%, black 30%, transparent 80%);
+  -webkit-mask-image: radial-gradient(ellipse 90% 90% at 50% 50%, black 30%, transparent 80%);
+}
+
+/* ── Hero card inner pattern ── */
+.glass-wrap-hero {
+  position: relative;
+  overflow: hidden;
+}
+.glass-wrap-hero::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(ellipse 55% 80% at 0% 50%,   rgba(37,99,235,0.13)  0%, transparent 70%),
+    radial-gradient(ellipse 40% 60% at 100% 10%,  rgba(233,30,140,0.09) 0%, transparent 65%),
+    radial-gradient(ellipse 45% 50% at 60% 100%,  rgba(37,99,235,0.08)  0%, transparent 65%),
+    radial-gradient(ellipse 35% 40% at 30% 0%,    rgba(204,255,0,0.07)  0%, transparent 60%);
+  pointer-events: none;
+  z-index: 0;
+  border-radius: 28px;
+}
+.glass-wrap-hero > * { position: relative; z-index: 1; }
+.glass-wrap {
+  max-width: 1240px;
+  margin: 0 auto 20px;
+  border-radius: 28px;
+  overflow: hidden;
+  position: relative;
+  z-index: 1;
+}
+.glass-wrap-light {
+  background: rgba(255,255,255,0.88);
+  backdrop-filter: blur(28px) saturate(160%);
+  -webkit-backdrop-filter: blur(28px) saturate(160%);
+  border: 1px solid rgba(255,255,255,0.95);
+  box-shadow:
+    0 4px 6px rgba(37,99,235,0.04),
+    0 12px 40px rgba(37,99,235,0.10),
+    0 32px 80px rgba(0,0,0,0.07);
+}
+.glass-wrap-dark {
+  background: rgba(8,10,28,0.93);
+  backdrop-filter: blur(28px) saturate(140%);
+  -webkit-backdrop-filter: blur(28px) saturate(140%);
+  border: 1px solid rgba(255,255,255,0.08);
+  box-shadow: 0 12px 60px rgba(0,0,0,0.4), 0 0 80px rgba(37,99,235,0.08);
+}
+.glass-wrap-black {
+  background: rgba(4,4,12,0.97);
+  backdrop-filter: blur(28px);
+  -webkit-backdrop-filter: blur(28px);
+  border: 1px solid rgba(255,255,255,0.06);
+  box-shadow: 0 16px 80px rgba(0,0,0,0.5), 0 0 100px rgba(37,99,235,0.10), 0 0 60px rgba(233,30,140,0.06);
+}
+
+/* Remove old section backgrounds */
+.metrics-wrap, .services-section, .testimonials-section,
+.packages-section, .faq-section, .protect-section { background: transparent !important; border: none !important; }
+.bold-section, .models-section, .cta-banner { background: transparent !important; }
+.hero-wrap { background: transparent !important; }
+.hero-wrap::before { display: none; }
+.ann-bar { border-radius: 0; margin: 0 -16px; position: relative; z-index: 10; }
+
+/* ═══════════════════════════════════════════
+   SCROLL REVEAL — JS controlled
+   .sr = scroll-reveal base (hidden)
+   .sr.in = revealed
+═══════════════════════════════════════════ */
+.sr {
+  opacity: 0;
+  transition: opacity 0.7s cubic-bezier(0.16,1,0.3,1), transform 0.7s cubic-bezier(0.16,1,0.3,1), filter 0.7s ease;
+}
+.sr-up     { transform: translateY(44px); }
+.sr-left   { transform: translateX(44px); }
+.sr-right  { transform: translateX(-44px); }
+.sr-scale  { transform: scale(0.90); }
+.sr-blur   { transform: translateY(20px); filter: blur(10px); }
+.sr.in     { opacity: 1; transform: none; filter: none; }
+
+
+a:hover, a:focus {
+    color: #ffffff !important;
+}
+
+.faq-q:hover{
+    color: #0a0a0a !important;
+    background-color: #ffffff !important;
+    border-color: #ffffff !important;
+}
+
+.faq-q:focus{
+    color: #0a0a0a !important;
+    background-color: #ffffff !important;
+    border-color: #ffffff !important;
+}
+
+
+
+
+</style>
+</head>
+<body>
+
+<!-- ANNOUNCEMENT BAR -->
+<div class="ann-bar">
+  <div class="ann-track">
+    <span>🏆 Clutch Top Rated Plus</span>
+    <span class="ann-sep">·</span>
+    <span>⭐ 4.9 on Upwork</span>
+    <span class="ann-sep">·</span>
+    <span>500+ Projects Delivered</span>
+    <span class="ann-sep">·</span>
+    <span>80+ Agencies Trust DataVinci</span>
+    <span class="ann-sep">·</span>
+    <span>🏆 Clutch Top Rated Plus</span>
+    <span class="ann-sep">·</span>
+    <span>⭐ 4.9 on Upwork</span>
+    <span class="ann-sep">·</span>
+    <span>500+ Projects Delivered</span>
+    <span class="ann-sep">·</span>
+    <span>80+ Agencies Trust DataVinci</span>
+  </div>
+</div>
+
+<!-- HERO -->
+<div class="glass-wrap glass-wrap-light glass-wrap-hero" style="margin-top:20px;">
+<section class="hero-wrap">
+  <div class="hero">
+    <div class="hero-badge" data-anim="fade-up">
+      <span class="dot"></span>
+      White-Label Agency Partner
+    </div>
+    <h1 class="hero-headline" data-anim="fade-up" data-delay="100">
+      The <span class="rotating-word-wrap"><span class="rotating-word" id="rotating-word">Analytics</span></span> Team<br>Your Clients <em>think</em><br>You Have <span class="hl-pink">In-House</span>.
+    </h1>
+    <p class="hero-sub" data-anim="fade-up" data-delay="200">
+      We do the work. Your agency gets the credit.
+     Tracking, Analytics, CRO, Data, PPC, Reports <strong>delivered in your brand, on your timeline</strong>.
+    </p>
+    <div class="hero-ctas" data-anim="fade-up" data-delay="300">
+      <a href="https://calendly.com/datavinci-consulting/discovery-call-for-white-labeling-services" target="_blank" rel="noopener" class="btn btn-primary">Book a Call — It's Free</a>
+    </div>
+    <div class="hero-proof" data-anim="fade-up" data-delay="400">
+      <div class="upwork-badge">
+        <span class="upwork-stars">★★★★★</span>
+        <span class="upwork-score">4.9</span>
+        <span style="color:#ccc;">·</span>
+        <span style="font-size:12px;color:#777;">Top Rated Plus on Upwork</span>
+      </div>
+    </div>
+  </div>
+</section>
+</div>
+
+<!-- METRICS STRIP -->
+<div class="glass-wrap glass-wrap-light">
+<section class="metrics-wrap">
+  <div class="metrics-inner">
+
+    <!-- Left: Speed + copy + two points -->
+    <div class="metrics-left">
+      <div>
+        <div class="metrics-eyebrow"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg> Speed</div>
+        <h2 class="metrics-heading">Fast. Without<br>Cutting Corners.</h2>
+        <p class="metrics-body">Speed is a structural requirement. We move with the urgency your agency demands, without sacrificing technical integrity.</p>
+      </div>
+      <div class="metrics-points">
+        <div>
+          <div class="metrics-point-label">01. One Briefing Call</div>
+          <div class="metrics-point-body">NDA signed the same day. By the time your client asks for the proposal, we're already writing it.</div>
+        </div>
+        <div>
+          <div class="metrics-point-label">02. Proven Scale</div>
+          <div class="metrics-point-body">80+ agencies. 500+ projects. We've likely already solved whatever your client is asking for.</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="metrics-divider"></div>
+
+    <!-- Middle: 4.9 Clutch rating -->
+    <div class="metrics-mid">
+      <div class="metrics-mid-eyebrow"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="12" cy="12" r="10"/><path d="M8 14s1.5 2 4 2 4-2 4-2M9 9h.01M15 9h.01"/></svg> Satisfaction</div>
+      <div class="clutch-reviewed-badge">
+        <div class="clutch-reviewed-top">Reviewed on</div>
+        <div class="clutch-reviewed-stars">
+          <span class="clutch-star">★</span>
+          <span class="clutch-star">★</span>
+          <span class="clutch-star">★</span>
+          <span class="clutch-star">★</span>
+          <span class="clutch-star">★</span>
+        </div>
+        <div class="clutch-reviewed-row">
+          <img src="https://datavinci.services/wp-content/uploads/2023/08/New-Clutch-Tagline-logo-1.png" alt="Clutch" class="mr-clutch-logo" />
+          <div class="clutch-rating-text">4.9 Rating</div>
+        </div>
+      </div>
+      <div class="metrics-verified">Verified Agency<br>Performance</div>
+    </div>
+
+    <div class="metrics-divider"></div>
+
+    <!-- Right: Top Rated Plus black panel -->
+    <div class="metrics-right">
+      <div>
+        <div class="mr-eyebrow"><svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="12" cy="8" r="6"/><path d="M15.477 12.89L17 22l-5-3-5 3 1.523-9.11"/></svg> Recognition</div>
+        <!-- Upwork logo -->
+        <div class="mr-upwork-logo">
+          <img src="https://datavinci.services/wp-content/uploads/2023/08/upwork-top-rated-plus-100x100.png" alt="Upwork Top Rated Plus" class="mr-upwork-badge-icon" />
+          <div>
+            <div class="mr-upwork-wordmark">
+              <span class="mr-up">up</span><span class="mr-work">work</span>
+            </div>
+            <div class="mr-tr-label">Top Rated PLUS</div>
+          </div>
+        </div>
+        <div class="mr-badge">TOP<br>RATED<br>PLUS</div>
+        <div class="mr-distinction">— a distinction held by the top 3% of agencies in the world.</div>
+      </div>
+      <div class="mr-cta">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z" stroke="#6fda44" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+        Top 3% Global
+      </div>
+    </div>
+
+  </div>
+</section>
+</div>
+
+<!-- SERVICES SECTION -->
+<div class="glass-wrap glass-wrap-light">
+<section class="services-section" id="services">
+  <div class="services-inner">
+    <div class="services-header">
+      <div class="section-eyebrow"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg> What We Cover</div>
+      <h2 class="section-heading">If your client needs any of the following<br> you're in the right place.</h2>
+      <p class="section-sub">Every service delivered under your brand. No white-labeling asterisks, no client-facing DataVinci mentions.</p>
+    </div>
+
+    <!-- Tracking & Attribution -->
+    <div class="services-category">
+      <div class="svc-cat-label">
+        <div class="svc-cat-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"/></svg>
+        </div>
+        Tracking &amp;<br>Attribution
+        <span>Measure what actually moves</span>
+      </div>
+      <div class="svc-cards-grid">
+        <div class="svc-card"><div class="svc-card-num">01</div><div class="svc-card-name">Audits &amp; Strategy</div></div>
+        <div class="svc-card"><div class="svc-card-num">02</div><div class="svc-card-name">Analytics &amp; Marketing Tracking</div></div>
+        <div class="svc-card"><div class="svc-card-num">03</div><div class="svc-card-name">GA4, GTM, Amplitude, Mixpanel, Posthog</div></div>
+        <div class="svc-card"><div class="svc-card-num">04</div><div class="svc-card-name">CAPI &amp; Server Side</div></div>
+        <div class="svc-card"><div class="svc-card-num">05</div><div class="svc-card-name">Marketing Attribution</div></div>
+      </div>
+    </div>
+
+    <!-- Conversion Rate Optimization -->
+    <div class="services-category">
+      <div class="svc-cat-label">
+        <div class="svc-cat-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M13 7h8m0 0v8m0-8l-8 8-4-4-6 6"/></svg>
+        </div>
+        Conversion Rate<br>Optimization
+        <span>Turn traffic into revenue</span>
+      </div>
+      <div class="svc-cards-grid">
+        <div class="svc-card"><div class="svc-card-num">06</div><div class="svc-card-name">CRO Audits &amp; Strategy</div></div>
+        <div class="svc-card"><div class="svc-card-num">07</div><div class="svc-card-name">Ongoing Experimentation Programs</div></div>
+        <div class="svc-card"><div class="svc-card-num">08</div><div class="svc-card-name">Landing Page Design &amp; Development</div></div>
+        <div class="svc-card"><div class="svc-card-num">09</div><div class="svc-card-name">A/B Testing Design &amp; Development</div></div>
+        <div class="svc-card"><div class="svc-card-num">10</div><div class="svc-card-name">Experiment Reporting &amp; Analysis</div></div>
+      </div>
+    </div>
+
+    <!-- Data Engineering & Visualization -->
+    <div class="services-category">
+      <div class="svc-cat-label">
+        <div class="svc-cat-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M21 12c0 1.66-4 3-9 3s-9-1.34-9-3M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"/></svg>
+        </div>
+        Data Engineering<br>&amp; Visualization
+        <span>Infrastructure that scales</span>
+      </div>
+      <div class="svc-cards-grid">
+        <div class="svc-card"><div class="svc-card-num">11</div><div class="svc-card-name">Data Architecture &amp; Strategy</div></div>
+        <div class="svc-card"><div class="svc-card-num">12</div><div class="svc-card-name">Data Pipeline Automation</div></div>
+        <div class="svc-card"><div class="svc-card-num">13</div><div class="svc-card-name">Data Engineering &amp; ETLs</div></div>
+        <div class="svc-card"><div class="svc-card-num">14</div><div class="svc-card-name">Reporting &amp; Dashboards</div></div>
+        <div class="svc-card"><div class="svc-card-num">15</div><div class="svc-card-name">Data Automations</div></div>
+      </div>
+    </div>
+
+    <!-- Performance Marketing -->
+    <div class="services-category">
+      <div class="svc-cat-label">
+        <div class="svc-cat-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 8v4l3 3"/></svg>
+        </div>
+        Performance<br>Marketing
+        <span>Growth across every channel</span>
+      </div>
+      <div class="svc-cards-grid">
+        <div class="svc-card"><div class="svc-card-num">16</div><div class="svc-card-name">Marketing Audit &amp; Strategy</div></div>
+        <div class="svc-card"><div class="svc-card-num">17</div><div class="svc-card-name">Search &amp; Social Ads</div></div>
+        <div class="svc-card"><div class="svc-card-num">18</div><div class="svc-card-name">Creative Strategy &amp; Development</div></div>
+        <div class="svc-card"><div class="svc-card-num">19</div><div class="svc-card-name">Omnichannel Activation</div></div>
+        <div class="svc-card"><div class="svc-card-num">20</div><div class="svc-card-name">SEO / AEO / GEO</div></div>
+      </div>
+    </div>
+
+  </div>
+</section>
+</div>
+
+<!-- BOLD STATEMENT + MODELS -->
+<div class="glass-wrap glass-wrap-black">
+<section class="bold-section">
+  <div class="bold-inner">
+    <h2 class="bold-headline" data-anim="fade-up">
+      WE DON'T<br>
+      WORK<br>
+      FOR YOU.<br>
+      WE WORK<br>
+      <span class="as-word">AS</span> <span class="hl-blue">YOU.</span>
+    </h2>
+    <p style="color:white" class="bold-sub" data-anim="fade-up" data-delay="200">No DataVinci footprint. Your workflow, your client, your relationship.</p>
+    <p style="color:white;margin-bottom: 20px;" class="bold-detail" data-anim="fade-up" data-delay="300">We adapt to how your agency operates from email aliases and Slack channels to Notion boards and branded decks your clients never know we exist.</p>
+  </div>
+</section>
+
+<!-- MODEL CARDS -->
+<section class="models-section" id="models">
+  <div class="models-inner">
+    <div class="models-header">
+      <div class="section-eyebrow" style="background:rgba(255,255,255,0.08);border-color:rgba(255,255,255,0.15);color:rgba(255,255,255,0.6);"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/></svg> How We Operate</div>
+      <h2 class="section-heading" style="color:#fff;margin-bottom:8px;">One operating model.<br>Three ways it shows up.</h2>
+      <p class="section-sub" style="color:rgba(255,255,255,0.45);margin-bottom:48px;max-width:520px;">These aren't options you pick from. This is how DataVinci works adapting to whatever your agency needs at any point in a project.</p>
+    </div>
+    <div class="models-grid">
+      <div class="model-card">
+        <div class="model-card-eyebrow">Status : Integrated</div>
+        <div class="model-card-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
+        </div>
+        <div class="model-title">Direct<br>Presence</div>
+        <div class="model-divider"></div>
+        <div class="model-body">We join your client's workspace as an extension of your agency. Emails, Slack, calls all under your brand identity.</div>
+        <ul class="model-check-list">
+          <li><span class="check-circle"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M5 13l4 4L19 7"/></svg></span> Client-facing communication in your name</li>
+          <li><span class="check-circle"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M5 13l4 4L19 7"/></svg></span> Join Slack, Teams, or PM tools directly</li>
+          <li><span class="check-circle"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M5 13l4 4L19 7"/></svg></span> Zero DataVinci branding anywhere</li>
+        </ul>
+      </div>
+      <div class="model-card">
+        <div class="model-card-eyebrow">Output : Native</div>
+        <div class="model-card-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M7 21a4 4 0 01-4-4V5a2 2 0 012-2h4a2 2 0 012 2v12a4 4 0 01-4 4zm0 0h12a2 2 0 002-2v-4a2 2 0 00-2-2h-2.343M11 7.343l1.657-1.657a2 2 0 012.828 0l2.829 2.829a2 2 0 010 2.828l-8.486 8.485M7 17h.01"/></svg>
+        </div>
+        <div class="model-title">Ghost<br>Branding</div>
+        <div class="model-divider"></div>
+        <div class="model-body">You present the work. We build it. Decks, dashboards, and reports all in your brand's look and feel, delivered for you to own.</div>
+        <ul class="model-check-list">
+          <li><span class="check-circle"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M5 13l4 4L19 7"/></svg></span> All deliverables branded to your agency</li>
+          <li><span class="check-circle"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M5 13l4 4L19 7"/></svg></span> Decks, dashboards, strategy docs</li>
+          <li><span class="check-circle"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M5 13l4 4L19 7"/></svg></span> You present, we support from behind</li>
+        </ul>
+      </div>
+      <div class="model-card">
+        <div class="model-card-eyebrow">Protocol : Mirrored</div>
+        <div class="model-card-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"/></svg>
+        </div>
+        <div class="model-title">Workflow<br>Sync</div>
+        <div class="model-divider"></div>
+        <div class="model-body">We plug into your existing delivery process. Brief us, give us access, and we drop completed work back into your pipeline like an internal team would.</div>
+        <ul class="model-check-list">
+          <li><span class="check-circle"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M5 13l4 4L19 7"/></svg></span> Integrate into existing project pipelines</li>
+          <li><span class="check-circle"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M5 13l4 4L19 7"/></svg></span> Brief-in, deliver-back model</li>
+          <li><span class="check-circle"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M5 13l4 4L19 7"/></svg></span> Scale up or down per project</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+</div>
+
+<!-- PROTECTION SECTION -->
+<div class="glass-wrap glass-wrap-light">
+<section class="protect-section" id="protection">
+  <div class="protect-inner">
+    <div class="protect-left">
+      <div class="protect-card">
+        <div class="protect-card-label">Your Client Relationship</div>
+        <div class="protect-card-heading">Is Protected by Contract<br> Not Just Policy</div>
+        <ul class="protect-card-list">
+          <li><span class="protect-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="16" height="16"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></span> NDA signed before any briefing begins</li>
+          <li><span class="protect-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="16" height="16"><circle cx="12" cy="12" r="10"/><path d="M4.93 4.93l14.14 14.14"/></svg></span> Strict non-compete we never contact your clients directly</li>
+          <li><span class="protect-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="16" height="16"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><path d="M14 2v6h6M16 13H8M16 17H8M10 9H8"/></svg></span> Non-solicitation clause protecting your business relationships</li>
+          <li><span class="protect-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="16" height="16"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg></span> Whatever you share stays between us, full stop</li>
+        </ul>
+      </div>
+    </div>
+    <div class="protect-right">
+      <div class="section-eyebrow"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg> Trust Framework</div>
+      <h2 class="protect-heading">Your Client Relationship<br>Is <span class="hl-blue">Protected</span>.</h2>
+      <p class="protect-body">We work with 80+ agencies all under strict NDA and non-compete agreements. Your clients are yours. Permanently.</p>
+      <ul class="protect-points">
+        <li>
+          <span class="protect-num">1</span>
+          <div>
+            <strong>We sign your NDA, not the other way around.</strong>
+            Legal protection from day one, before any access is shared.
+          </div>
+        </li>
+        <li>
+          <span class="protect-num">2</span>
+          <div>
+            <strong>No direct outreach. Ever.</strong>
+            We have zero interest in your client relationships and are bound by contract to keep it that way.
+          </div>
+        </li>
+        <li>
+          <span class="protect-num">3</span>
+          <div>
+            <strong>Whatever you share stays between us.</strong>
+            Client data, strategy, ad accounts all handled with full confidentiality.
+          </div>
+        </li>
+      </ul>
+      <a href="https://calendly.com/datavinci-consulting/discovery-call-for-white-labeling-services" target="_blank" rel="noopener" class="btn btn-primary" style="padding:14px 32px;font-size:15px;">Start the Conversation</a>
+    </div>
+  </div>
+</section>
+</div>
+
+<!-- TESTIMONIALS -->
+<div class="glass-wrap glass-wrap-light">
+<section class="testimonials-section" id="testimonials">
+  <div class="testimonials-inner">
+    <div class="testimonials-header">
+      <div class="section-eyebrow"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 00-3-3.87M16 3.13a4 4 0 010 7.75"/></svg> Agency Proof</div>
+      <h2 class="section-heading">What agencies say after<br>their first project.</h2>
+    </div>
+    <div class="testimonials-grid">
+
+      <!-- Featured full-width -->
+      <div class="t-card t-card-featured">
+        <div>
+          <p class="t-quote-text">"The level of technical precision DataVinci brings to our GA4 setups is unparalleled. They are truly an extension of our team our clients have no idea they're not in-house."</p>
+          <div class="t-footer">
+            <div>
+              <img src="https://cdn.prod.website-files.com/670e852e67b371bfd955334c/670eafbf5c4346a141e3c017_logo-hero-mashmetrics.svg" alt="Mashmetrics" class="t-logo t-logo-white" />
+              <div class="t-role">Analytics & Growth Agency</div>
+            </div>
+          </div>
+        </div>
+        <div class="t-featured-right">
+          <div class="t-stars-line">★★★★★</div>
+          <div class="t-outcome-badge">Flawless Delivery</div>
+        </div>
+      </div>
+
+      <!-- Card 2 -->
+      <div class="t-card">
+        <div class="t-stars-line" style="color:var(--gold);font-size:14px;letter-spacing:2px;">★★★★★</div>
+        <p class="t-quote-text">"Switching to their white-label model allowed us to scale our CRO department overnight without a single new hire."</p>
+        <div class="t-footer">
+          <div>
+            <img src="https://incubeta.com/wp-content/uploads/2025/07/Incubeta-Logo-White.svg" alt="Incubeta" class="t-logo t-logo-dark" />
+            <div class="t-role">Global Performance Agency</div>
+          </div>
+          <div class="t-outcome-badge blue">Instant Scale</div>
+        </div>
+      </div>
+
+      <!-- Card 3 -->
+      <div class="t-card">
+        <div class="t-stars-line" style="color:var(--gold);font-size:14px;letter-spacing:2px;">★★★★★</div>
+        <p class="t-quote-text">"Reliable, communicative, and technically fearless. They've handled our most complex server-side migrations without a single revision round."</p>
+        <div class="t-footer">
+          <div>
+            <img src="https://npdigital.com/wp-content/themes/np-digital-design/images/logo_white.svg" alt="NP Digital" class="t-logo t-logo-dark" />
+            <div class="t-role">Growth Strategy Agency</div>
+          </div>
+          <div class="t-outcome-badge pink">Zero Revisions</div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+</div>
+
+<!-- PACKAGES -->
+<div class="glass-wrap glass-wrap-light">
+<section class="packages-section" id="packages">
+  <div class="packages-inner">
+    <div class="packages-left">
+      <div class="section-eyebrow"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2"/></svg> Scope of Work</div>
+      <h2 class="section-heading">Built Around<br>Your Client's Needs.</h2>
+      <p class="section-sub">Fixed-scope deliverables. No retainer lock-in. Plug us in where your capacity ends.</p>
+      <div class="packages-menu">
+        <div class="pkg-menu-item active" data-pkg="0">
+          <div class="pkg-menu-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"/></svg>
+          </div>
+          Tracking &amp; Attribution
+        </div>
+        <div class="pkg-menu-item" data-pkg="1">
+          <div class="pkg-menu-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M13 7h8m0 0v8m0-8l-8 8-4-4-6 6"/></svg>
+          </div>
+          Conversion Rate Optimization
+        </div>
+        <div class="pkg-menu-item" data-pkg="2">
+          <div class="pkg-menu-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M21 12c0 1.66-4 3-9 3s-9-1.34-9-3M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"/></svg>
+          </div>
+          Data Engineering &amp; Visualization
+        </div>
+        <div class="pkg-menu-item" data-pkg="3">
+          <div class="pkg-menu-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="12" cy="12" r="10"/><path d="M12 8v4l3 3"/></svg>
+          </div>
+          Performance Marketing
+        </div>
+      </div>
+    </div>
+    <div class="packages-right">
+      <div class="pkg-card" id="pkg-card">
+        <div class="pkg-card-header" id="pkg-header">
+          <div class="pkg-brand">DataVinci</div>
+          <div class="pkg-title" id="pkg-title"></div>
+          <div class="pkg-sub" id="pkg-sub"></div>
+        </div>
+        <div class="pkg-card-body">
+          <ul class="pkg-deliverable-list" id="pkg-list"></ul>
+          <a href="https://calendly.com/datavinci-consulting/discovery-call-for-white-labeling-services" target="_blank" rel="noopener" class="btn btn-primary pkg-cta">Get Started — Book a Call</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+</div>
+
+<!-- FAQ -->
+<div class="glass-wrap glass-wrap-light">
+<section class="faq-section" id="faq">
+  <div class="faq-inner">
+    <div class="faq-header">
+      <div class="section-eyebrow"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 015.83 1c0 2-3 3-3 3M12 17h.01"/></svg> Common Questions</div>
+      <h2 class="section-heading">What agencies usually need<br>to know before outsourcing analytics.</h2>
+    </div>
+    <div class="faq-list">
+      <div class="faq-item open">
+        <button class="faq-q">
+          Can you join a call directly with my client?
+          <span class="faq-chevron"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M6 9l6 6 6-6"/></svg></span>
+        </button>
+        <div class="faq-a">Yes. We can join as a member of your team using your email domain, your Slack, or any tool your client uses. We introduce ourselves however you'd like us to. Your client never knows we're a separate entity.</div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q">
+          What exactly are you to the client?
+          <span class="faq-chevron"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M6 9l6 6 6-6"/></svg></span>
+        </button>
+        <div class="faq-a">Whatever you need us to be. We can be your "in-house analytics team," a "senior consultant," or simply "our team" you define the framing. We operate completely within that context.</div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q">
+          How do you handle revisions and quality control?
+          <span class="faq-chevron"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M6 9l6 6 6-6"/></svg></span>
+        </button>
+        <div class="faq-a">Every deliverable goes through internal QA before it reaches you. Revisions are included in scope we don't charge separately. Most projects go through zero to two revision rounds because we invest heavily in the brief phase.</div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q">
+          What about delivery quality?
+          <span class="faq-chevron"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M6 9l6 6 6-6"/></svg></span>
+        </button>
+        <div class="faq-a">Our 4.9 rating across 500+ projects speaks to this. We operate with 48-hour standard turnaround on most deliverables and communicate proactively if anything changes. Agencies stay with us long-term because we're reliable not just technically strong.</div>
+      </div>
+    </div>
+  </div>
+</section>
+</div>
+
+<!-- FINAL CTA -->
+<div class="glass-wrap glass-wrap-black">
+<section class="cta-banner" id="cta">
+  <div class="cta-glow cta-glow-blue"></div>
+  <div class="cta-glow cta-glow-pink"></div>
+  <div class="cta-banner-inner">
+    <p class="cta-banner-eyebrow" data-anim="fade-up">If you've read this far, you already know what the next step is.</p>
+    <h2 class="cta-banner-heading" data-anim="fade-up" data-delay="100">
+      Tell Us About<br>
+      Your <span class="cta-hl-blue">Client.</span><br>
+      We'll Take It<br>
+      <span class="cta-hl-outline">From There.</span>
+    </h2>
+    <p class="cta-banner-sub" data-anim="fade-up" data-delay="200">Click below and you'll be taken through a short brief designed to capture exactly what your client needs. We review every brief the same day.</p>
+    <a href="https://calendly.com/datavinci-consulting/discovery-call-for-white-labeling-services" target="_blank" rel="noopener" class="cta-banner-btn" data-anim="scale-up" data-delay="300">Brief Us — Let's Go</a>
+    <div class="cta-banner-pills" data-anim="fade-up" data-delay="400">
+      <span>Fast Execution</span>
+      <span class="cta-pill-dot">·</span>
+      <span>Total Protection</span>
+      <span class="cta-pill-dot">·</span>
+      <span>Invisible Sync</span>
+      <span class="cta-pill-dot">·</span>
+      <span>Agency First</span>
+    </div>
+  </div>
+</section>
+</div>
+
+<script>
+// ── FAQ accordion ──
+document.querySelectorAll('.faq-q').forEach(btn => {
+  btn.addEventListener('click', () => {
+    const item = btn.closest('.faq-item');
+    const isOpen = item.classList.contains('open');
+    document.querySelectorAll('.faq-item').forEach(i => i.classList.remove('open'));
+    if (!isOpen) item.classList.add('open');
+  });
+});
+
+// ── Package data ──
+const packages = [
+  {
+    title: 'Tracking &amp;<br>Attribution',
+    sub: 'End-to-end tracking infrastructure audited, implemented, and handed back under your brand. From GA4 to server-side, we cover the full stack.',
+    items: [
+      'Tracking audit & measurement strategy',
+      'Analytics & marketing tracking implementation',
+      'GA4, GTM, Amplitude, Mixpanel, Posthog setup',
+      'CAPI & server-side tracking infrastructure',
+      'Marketing attribution modeling & reporting'
+    ]
+  },
+  {
+    title: 'Conversion Rate<br>Optimization',
+    sub: 'Full-funnel CRO  from heuristic audits to live experimentation programs  delivered as branded decks and roadmaps your agency presents as its own.',
+    items: [
+      'CRO audits & strategy with prioritized roadmap',
+      'Ongoing experimentation program management',
+      'Landing page design & development',
+      'A/B testing design & development',
+      'Experiment reporting & analysis'
+    ]
+  },
+  {
+    title: 'Data Engineering<br>&amp; Visualization',
+    sub: 'Scalable data infrastructure pipelines, ETLs, and dashboards built to your client\'s stack and handed over clean, documented, and agency-branded.',
+    items: [
+      'Data architecture & strategy',
+      'Data pipeline automation',
+      'Data engineering & ETL builds',
+      'Reporting & dashboard development (Looker Studio, BigQuery)',
+      'Data automations & scheduled workflows'
+    ]
+  },
+  {
+    title: 'Performance<br>Marketing',
+    sub: 'Paid media execution across search and social strategy, creative, and activation managed under your agency brand across all channels.',
+    items: [
+      'Marketing audit & channel strategy',
+      'Search & social ads management',
+      'Creative strategy & development',
+      'Omnichannel activation',
+      'SEO / AEO / GEO'
+    ]
+  }
+];
+
+// ── Render package card ──
+function renderPackage(index, animate) {
+  const pkg = packages[index];
+  const title = document.getElementById('pkg-title');
+  const sub = document.getElementById('pkg-sub');
+  const list = document.getElementById('pkg-list');
+  const card = document.getElementById('pkg-card');
+  if (animate) {
+    card.style.transition = 'opacity 0.15s ease, transform 0.15s ease';
+    card.style.opacity = '0';
+    card.style.transform = 'translateY(8px)';
+  }
+  setTimeout(() => {
+    title.innerHTML = pkg.title;
+    sub.textContent = pkg.sub;
+    list.innerHTML = pkg.items.map(item => `<li><span class="pkg-check">✦</span> ${item}</li>`).join('');
+    if (animate) { card.style.opacity = '1'; card.style.transform = 'translateY(0)'; }
+  }, animate ? 140 : 0);
+}
+
+// ── Menu click handler ──
+document.querySelectorAll('.pkg-menu-item').forEach(item => {
+  item.addEventListener('click', () => {
+    document.querySelectorAll('.pkg-menu-item').forEach(i => i.classList.remove('active'));
+    item.classList.add('active');
+    renderPackage(parseInt(item.dataset.pkg), true);
+  });
+});
+
+// ══════════════════════════════════════════
+// SCROLL REVEAL ENGINE
+// ══════════════════════════════════════════
+
+// Add .sr classes to elements that should animate
+function setupScrollReveal() {
+  // Glass cards
+  document.querySelectorAll('.glass-wrap').forEach((el, i) => {
+    el.classList.add('sr', 'sr-up');
+    el.style.transitionDelay = `${i * 0.04}s`;
+    el.style.zIndex = i + 1;
+  });
+
+  // Hero
+  const heroEls = [
+    ['.hero-badge',    'sr-up',    '0s'],
+    ['.hero-headline', 'sr-blur',  '0.08s'],
+    ['.hero-sub',      'sr-up',    '0.16s'],
+    ['.hero-ctas',     'sr-up',    '0.24s'],
+    ['.hero-proof',    'sr-up',    '0.32s'],
+  ];
+  heroEls.forEach(([sel, cls, delay]) => {
+    const el = document.querySelector(sel);
+    if (el) { el.classList.add('sr', cls); el.style.transitionDelay = delay; }
+  });
+
+  // Section headings
+  document.querySelectorAll('.section-eyebrow').forEach(el => el.classList.add('sr','sr-up'));
+  document.querySelectorAll('.section-heading').forEach(el => { el.classList.add('sr','sr-blur'); el.style.transitionDelay='0.08s'; });
+  document.querySelectorAll('.section-sub').forEach(el => { el.classList.add('sr','sr-up'); el.style.transitionDelay='0.16s'; });
+
+  // Metrics
+  const ml = document.querySelector('.metrics-left');
+  const mm = document.querySelector('.metrics-mid');
+  const mr = document.querySelector('.metrics-right');
+  if (ml) { ml.classList.add('sr','sr-right'); }
+  if (mm) { mm.classList.add('sr','sr-up'); mm.style.transitionDelay='0.12s'; }
+  if (mr) { mr.classList.add('sr','sr-left'); mr.style.transitionDelay='0.24s'; }
+
+  // Bold section
+  const bh = document.querySelector('.bold-headline');
+  const bs = document.querySelector('.bold-sub');
+  const bd = document.querySelector('.bold-detail');
+  if (bh) bh.classList.add('sr','sr-blur');
+  if (bs) { bs.classList.add('sr','sr-up'); bs.style.transitionDelay='0.12s'; }
+  if (bd) { bd.classList.add('sr','sr-up'); bd.style.transitionDelay='0.22s'; }
+
+  // Model cards
+  document.querySelectorAll('.model-card').forEach((el, i) => {
+    const dir = i===0 ? 'sr-right' : i===2 ? 'sr-left' : 'sr-up';
+    el.classList.add('sr', dir);
+    el.style.transitionDelay = `${i * 0.13}s`;
+  });
+
+  // Svc cat labels
+  document.querySelectorAll('.svc-cat-label').forEach(el => el.classList.add('sr','sr-right'));
+
+  // Protect
+  const pl = document.querySelector('.protect-left');
+  const pr = document.querySelector('.protect-right');
+  if (pl) pl.classList.add('sr','sr-right');
+  if (pr) { pr.classList.add('sr','sr-left'); pr.style.transitionDelay='0.12s'; }
+
+  // Testimonial cards
+  document.querySelectorAll('.t-card').forEach((el, i) => {
+    el.classList.add('sr', i===0 ? 'sr-up' : 'sr-scale');
+    el.style.transitionDelay = `${i * 0.12}s`;
+  });
+
+  // Package items
+  document.querySelectorAll('.pkg-menu-item').forEach((el, i) => {
+    el.classList.add('sr','sr-right');
+    el.style.transitionDelay = `${i * 0.08}s`;
+  });
+  const pkgCard = document.querySelector('.pkg-card');
+  if (pkgCard) pkgCard.classList.add('sr','sr-left');
+
+  // FAQ items
+  document.querySelectorAll('.faq-item').forEach((el, i) => {
+    el.classList.add('sr','sr-up');
+    el.style.transitionDelay = `${i * 0.07}s`;
+  });
+
+  // CTA
+  ['.cta-banner-eyebrow','.cta-banner-heading','.cta-banner-sub','.cta-banner-btn','.cta-banner-pills']
+    .forEach((sel, i) => {
+      const el = document.querySelector(sel);
+      if (el) { el.classList.add('sr', i===1 ? 'sr-blur' : i===3 ? 'sr-scale' : 'sr-up'); el.style.transitionDelay = `${i*0.1}s`; }
+    });
+
+  // ── IntersectionObserver trigger ──
+  const obs = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        e.target.classList.add('in');
+        obs.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.08, rootMargin: '0px 0px -32px 0px' });
+
+  document.querySelectorAll('.sr').forEach(el => obs.observe(el));
+
+  // Service cards stagger separately
+  document.querySelectorAll('.services-category').forEach(cat => {
+    const cards = cat.querySelectorAll('.svc-card');
+    cards.forEach(c => { c.style.opacity='0'; c.style.transform='translateY(22px)'; c.style.transition='opacity 0.45s ease, transform 0.45s ease'; });
+    const co = new IntersectionObserver(([e]) => {
+      if (e.isIntersecting) {
+        cards.forEach((c, i) => setTimeout(() => { c.style.opacity='1'; c.style.transform='none'; }, i * 70));
+        co.unobserve(e.target);
+      }
+    }, { threshold: 0.1 });
+    co.observe(cat);
+  });
+}
+
+// Two rAF frames ensures browser paints hidden state before observing
+requestAnimationFrame(() => requestAnimationFrame(setupScrollReveal));requestAnimationFrame(() => requestAnimationFrame(() => {
+  document.querySelectorAll('.services-category').forEach(cat => {
+    const cards = cat.querySelectorAll('.svc-card');
+    // Remove CSS scroll-driven from individual cards; JS handles stagger
+    cards.forEach(card => { card.style.animation = 'none'; card.style.opacity = '0'; card.style.transform = 'translateY(24px)'; card.style.transition = 'opacity 0.5s ease, transform 0.5s ease'; });
+    const obs = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          cards.forEach((card, i) => setTimeout(() => { card.style.opacity = '1'; card.style.transform = 'none'; }, i * 75));
+          obs.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.1 });
+    obs.observe(cat);
+  });
+}));
+
+// ── Rotating hero word ──
+const words = ['Analytics', 'CRO', 'Data', 'PPC'];
+let wordIndex = 0;
+const el = document.getElementById('rotating-word');
+el.classList.add('visible');
+
+setInterval(() => {
+  el.classList.remove('visible');
+  el.classList.add('exit');
+  setTimeout(() => {
+    wordIndex = (wordIndex + 1) % words.length;
+    el.textContent = words[wordIndex];
+    el.classList.remove('exit');
+    el.classList.add('enter');
+    requestAnimationFrame(() => {
+      requestAnimationFrame(() => {
+        el.classList.remove('enter');
+        el.classList.add('visible');
+      });
+    });
+  }, 260);
+}, 2200);
+
+// ── Init first card ──
+renderPackage(0, false);
+</script>
+</body>
+</html>
+
